@@ -55,9 +55,9 @@ backend = "cargo:cargo-deb"
 specifiers = ["3.8.0"]
 
 [[tools."cargo:cargo-zigbuild"]]
-version = "0.23.3"
+version = "0.23.4"
 backend = "cargo:cargo-zigbuild"
-specifiers = ["0.23.3"]
+specifiers = ["0.23.4"]
 
 [[tools.mr-boxington]]
 version = "1.30.0"
@@ -108,6 +108,15 @@ specifiers = ["1.100.1"]
 [tools.rust.options]
 components = "clippy,rustfmt"
 profile = "minimal"
+targets = "aarch64-unknown-linux-gnu,x86_64-unknown-linux-gnu"
+
+[[tools.rust]]
+version = "1.100.1"
+backend = "core:rust"
+specifiers = ["1.100.1"]
+
+[tools.rust.options]
+components = "clippy,rustfmt"
 targets = "aarch64-unknown-linux-gnu,x86_64-unknown-linux-gnu"
 
 [[tools.zig]]
