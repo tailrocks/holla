@@ -1017,7 +1017,7 @@ fn classify_entry(
 }
 
 fn format_modified(modified: SystemTime) -> String {
-    humantime::format_rfc3339_seconds(modified).to_string()
+    awhile::format_rfc3339_seconds(modified).to_string()
 }
 
 const DIRECTORY_PREVIEW_ENTRY_LIMIT: usize = 2_048;
@@ -1871,6 +1871,26 @@ mod tests {
         assert_eq!(file.entry.size, Some(5));
         assert_eq!(folder.entry.kind, FileEntryKind::Directory);
         assert!(hidden.entry.hidden);
+    }
+
+    #[test]
+    fn listing_handles_file_modification_dates_at_second_precision() {
+        use std::time::UNIX_EPOCH;
+
+        let fixture = tempdir().expect("create directory fixture");
+        let file = fs::File::create(fixture.path().join("file.txt")).expect("create file fixture");
+        for (modified, expected) in [
+            (
+                UNIX_EPOCH + Duration::new(7, 123_456_789),
+                "1970-01-01T00:00:07Z",
+            ),
+            (UNIX_EPOCH - Duration::from_secs(1), "out-of-range"),
+        ] {
+            file.set_modified(modified).expect("set fixture timestamp");
+            let entries = list_directory(fixture.path()).expect("read directory fixture");
+            let entry = entries.first().expect("find file fixture");
+            assert_eq!(entry.entry.modified.as_deref(), Some(expected));
+        }
     }
 
     #[test]

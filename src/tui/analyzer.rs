@@ -287,7 +287,7 @@ impl CachedProjection {
                     format!(
                         "{} · cached {} ago",
                         format_size(node.size.on_disk, DECIMAL),
-                        humantime::format_duration(age)
+                        awhile::format_duration(age)
                     ),
                     theme.style(Role::TextMuted),
                 )),
@@ -475,7 +475,7 @@ fn overview_rows(
                     format!(
                         "{} · cached {} ago",
                         format_size(cached.on_disk, DECIMAL),
-                        humantime::format_duration(age)
+                        awhile::format_duration(age)
                     )
                 },
             );
@@ -631,7 +631,7 @@ fn merged_projection(
                     format!(
                         "{} · cached {} ago",
                         format_size(node.on_disk, DECIMAL),
-                        humantime::format_duration(age)
+                        awhile::format_duration(age)
                     ),
                     theme.style(Role::TextMuted),
                 ),
